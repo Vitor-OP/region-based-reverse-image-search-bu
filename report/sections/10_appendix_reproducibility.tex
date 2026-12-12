@@ -12,13 +12,13 @@ src/scripts/          download_data, build_regions, extract_features,
                       build_hubness, build_idf, run_baseline,
                       run_incremental, run_mast3r_micro, run_all.sh,
                       make_tables, make_figures, demo_app,
-                      make_demo_figure
+                      make_demo_figure, make_demo_examples
 results/tables/       T1_benchmark_metrics.csv
                       T2_medium_protocol_comparison.csv
                       T3_incremental_cost.csv, T3_incremental_eval.csv
                       T4_rebuild_vs_incremental.csv
                       T5_mast3r_local.csv
-results/figures/      F1--F7, one PNG per figure in this report
+results/figures/      F1--F8, one PNG per figure in this report
 results/RUN_MANIFEST.md  maps each table/figure to the runs that produced it
 requirements.txt      fully pinned dependencies
 \end{lstlisting}
@@ -40,13 +40,14 @@ bash src/scripts/run_all.sh               # full experiment matrix
 python src/scripts/make_tables.py          # regenerates T1--T5
 python src/scripts/make_figures.py        # regenerates F1--F6
 python src/scripts/make_demo_figure.py   # regenerates F7 (the demo example)
+python src/scripts/make_demo_examples.py # regenerates F8 (three pinned selections)
 \end{lstlisting}
 
 All randomness is seeded (proposal selection, anchor sampling, incremental splits). Feature extraction is sharded and resumable; the incremental simulation and rebuild comparison restart safely. This report was generated with the dependency versions pinned in \texttt{requirements.txt}, notably PyTorch 2.11.0+cu128 (Blackwell GPU), FAISS-CUDA 1.16, torchvision 0.26.
 
 \subsection*{Interactive demo}
 
-The repository ships a Gradio web application (\texttt{demo\_app.py}) that exposes the POC as an interactive tool: the user loads a database image or uploads any photo, \emph{click-drags a rectangular region} directly over the picture (a single selection; a new drag replaces it), and the app runs the region search live, displaying three rankings side by side — the CSLS improvement, the max baseline, and the whole-image ablation — with the query crop preview and measured search time. The demo requires only the prebuilt caches; it starts in $\sim$8\,s and answers a region query in $\sim$270\,ms.
+The repository ships a Gradio web application (\texttt{demo\_app.py}) that exposes the POC as an interactive tool: the user loads a database image or uploads any photo, \emph{click-drags a rectangular region} directly over the picture (a single selection; a new drag replaces it), and the app runs the region search live, displaying three rankings side by side — the CSLS improvement, the max baseline, and the whole-image ablation — with the query crop preview and measured search time. The demo requires only the prebuilt caches; it starts in $\sim$8\,s and answers a region query in $\sim$270\,ms. The qualitative examples of \autoref{sec:qualitative} (\autoref{fig:f8}) originated as live interactions with this demo; their selections are pinned as explicit image/box pairs in \texttt{make\_demo\_examples.py}, and the raw session exports (\texttt{F7\_demo\_search\_custom*.png}) are kept alongside the figures for reference.
 
 \begin{figure}[t]
 \centering
