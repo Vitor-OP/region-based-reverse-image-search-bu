@@ -20,7 +20,7 @@ search unless stated.
 | `figures/F5_qualitative_retrieval.png` | `retrievals.csv` in `base_exact_roxford5k`, `csls_exact_roxford5k` | query crop, top-3 retrievals, baseline vs improvement, GT tags (src/scripts/make_qualitative_figure.py) |
 | `figures/F6_csls_lambda_tuning.png` | `tune_*` runs | λ selection on the tuning halves (queries 0-34), both datasets |
 | `figures/F7_demo_search.png` | prebuilt caches only (`cache/roxford5k_dist`) | one demo interaction rendered headlessly: selection crop, top-4 per configuration, winner boxes (src/scripts/make_demo_figure.py) |
-| `figures/F8_demo_stained_glass.png` | prebuilt caches only (`cache/roxford5k_dist`) | pinned demo selection (stained glass on keble_000066) rendered headlessly: selection crop, top-4 per configuration, winner boxes (src/scripts/make_demo_examples.py) |
+| `figures/F8_demo_glass.png` | prebuilt caches only (`cache/roxford5k_dist`) | pinned demo selection (a glass on keble_000066) rendered headlessly: selection crop, top-4 per configuration, winner boxes (src/scripts/make_demo_examples.py) |
 | `figures/F9_demo_fence.png` | prebuilt caches only (`cache/roxford5k_dist`) | pinned demo selection (metal fence on a distractor photo), same layout (src/scripts/make_demo_examples.py) |
 | `figures/F10_demo_painting.png` | prebuilt caches only (`cache/roxford5k_dist`) | pinned demo selection (painting on new_000688), same layout (src/scripts/make_demo_examples.py); raw session exports kept as `F7_demo_search_custom*.png` |
 

@@ -25,8 +25,8 @@ from make_demo_figure import make_figure  # noqa: E402
 #  output file name, panel suptitle)
 PINNED = [
     ("keble_000066", (446, 460, 511, 567),
-     "F8_demo_stained_glass.png",
-     "Stained-glass window selected on keble_000066"),
+     "F8_demo_glass.png",
+     "A glass selected on keble_000066"),
     ("101/101389fd4e66fc6d716704ceadcb9a.jpg", (3, 667, 268, 810),
      "F9_demo_fence.png",
      "Metal fence selected on distractor 101389fd\N{HORIZONTAL ELLIPSIS}"),
