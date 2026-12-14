@@ -69,7 +69,7 @@ Two honest findings (\autoref{fig:f2} plots the full bit-count sweep). (i) \text
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{F3_incremental.png}
-\caption{30-day incremental simulation on ROxford+distractors: database growth (top), per-day FAISS LSH add cost and sampled query latency (bottom). Ingest stays in the 0.1--0.2\,s/day band throughout.}
+\caption{30-day incremental simulation on ROxford+distractors: retrieval quality (mAP, Medium) and database growth over simulated days (top), per-day FAISS LSH add cost and sampled query latency (bottom). After the day-0 bootstrap of 30\% of the database ($\sim$2\,s), ingest stays in the 0.06--0.22\,s/day band and query latency within 1--6.2\,ms as the index grows.}
 \label{fig:f3}
 \end{figure}
 
@@ -83,7 +83,7 @@ Two honest findings (\autoref{fig:f2} plots the full bit-count sweep). (i) \text
 A deterministic, seeded 30-day simulation (\autoref{fig:f3} tracks database growth, per-day ingest cost, and query latency): day 0 bootstraps with 30\% of the database (4{,}498 images), the remaining 70\% arrive over 29 days ($\sim$362 images/day, $\sim$11{,}200 regions/day). Findings:
 
 \begin{itemize}
-  \item \textbf{Ingest is cheap and flat}: FAISS LSH add costs 0.09--0.22\,s per day across the whole simulation; the dominant ingest cost is the frozen SS+ResNet-50 stage, characterized separately per image. LSH query latency stays at 1.1--4.8\,ms as the base grows.
+  \item \textbf{Ingest is cheap and flat}: FAISS LSH add costs 0.06--0.22\,s per day across the whole simulation (the $\sim$2\,s day-0 bootstrap of the initial 30\% aside); the dominant ingest cost is the frozen SS+ResNet-50 stage, characterized separately per image. LSH query latency stays within 1.1--4.8\,ms for the base aggregation (up to 6.2\,ms with CSLS) as the base grows.
   \item \textbf{Quality grows monotonically and the improvement survives at every day}: \map{M} (max) rises from 10.2 at day 0 to 29.5 at day 29 — and the CSLS aggregation reaches 31.4 at day 29, exactly matching the full-database evaluation (\autoref{tab:main}); it is positive at every intermediate day. This is the incremental sense in which the correction is deployable: $h_r$ is computed per new region at ingest and never needs recomputation.
   \item \textbf{Rebuild vs.\ incremental (honest)} (\autoref{fig:f4}): after the simulation, total incremental add time was 5.94\,s vs.\ 4.31\,s for a full rebuild from scratch — a ratio of 0.73, i.e.\ at this scale a rebuild is actually slightly cheaper than the accumulated incremental adds. The conclusion we draw is deliberately modest: incremental adds are not yet \emph{necessary} at 15k images, but they are already cheap, flat in cost, and the only option that preserves the no-rebuild operating requirement as the database grows toward the R1M scale the protocol is designed for.
 \end{itemize}

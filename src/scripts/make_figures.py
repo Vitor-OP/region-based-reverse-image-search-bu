@@ -4,7 +4,8 @@
 F1: bar chart - mAP (medium) on both datasets, baseline vs improvement
     vs whole-image ablation, exact search.
 F2: ANN ablation - mAP (medium) and latency vs index/bits/probe.
-F3: incremental simulation - mAP over simulated days; add-time per day.
+F3: incremental simulation - mAP, database size, per-day add time and
+    query latency over simulated days.
 F4: rebuild vs incremental cost (LSH vs HNSW vs Flat) at final day.
 F5: IDF beta sweep (mAP vs beta on the tuning split and report set).
 F6: qualitative retrieval examples (query crop, top-4 retrievals,
@@ -82,23 +83,45 @@ def fig_f3(results_root, out):
                                           "incremental_cost.csv")))
     if not evals:
         return False
-    fig, axes = plt.subplots(1, 2, figsize=(8.5, 3.2))
-    for path in evals:
-        df = pd.read_csv(path)
-        run = os.path.basename(os.path.dirname(path))
+    runs = [os.path.basename(os.path.dirname(p)) for p in evals]
+    fig, axes = plt.subplots(2, 2, figsize=(8.5, 5.6), sharex=True)
+    (ax_map, ax_db), (ax_add, ax_lat) = axes
+    for run in runs:
+        df = pd.read_csv(os.path.join(results_root, "runs", run,
+                                      "incremental_eval.csv"))
         med = df[df["protocol"] == "medium"]
-        axes[0].plot(med["day"], med["mAP"], marker=".", label=run)
-        axes[1].plot(med["day"], med["db_size"], marker="", label=f"{run} db size")
-    axes[0].set_xlabel("simulated day")
-    axes[0].set_ylabel("mAP (Medium)")
-    axes[0].legend(fontsize=7)
-    for path in costs:
-        df = pd.read_csv(path)
-        run = os.path.basename(os.path.dirname(path))
-        axes[1].plot(df["day"], df["ann_add_seconds"], marker="x",
-                     label=f"{run} add s", linestyle="--")
-    axes[1].set_xlabel("simulated day")
-    axes[1].legend(fontsize=7)
+        ax_map.plot(med["day"], med["mAP"], marker=".", label=run)
+    ax_map.set_ylabel("mAP (Medium)")
+    ax_map.set_title("retrieval quality")
+    ax_map.legend(fontsize=7)
+    # Database size is identical across runs (same simulation), plot once.
+    db = pd.read_csv(os.path.join(results_root, "runs", runs[0],
+                                  "incremental_eval.csv"))
+    db = db.drop_duplicates("day")
+    ax_db.plot(db["day"], db["db_size"], color="#444444")
+    ax_db.set_ylabel("images in index")
+    ax_db.set_title("database growth")
+    for run in runs:
+        df = pd.read_csv(os.path.join(results_root, "runs", run,
+                                      "incremental_cost.csv"))
+        ax_add.plot(df["day"], df["ann_add_seconds"], marker="x",
+                    linestyle="--", label=run)
+    ax_add.set_ylabel("LSH add seconds/day")
+    ax_add.set_title("per-day ingest cost")
+    ax_add.annotate("day-0 bootstrap (30%)", xy=(0, 2.0), xytext=(3, 1.7),
+                    fontsize=7, arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax_add.legend(fontsize=7)
+    for run in runs:
+        df = pd.read_csv(os.path.join(results_root, "runs", run,
+                                      "incremental_cost.csv"))
+        lat = df[df["ann_query_ms_mean"].notna()]
+        ax_lat.plot(lat["day"], lat["ann_query_ms_mean"], marker=".",
+                    label=run)
+    ax_lat.set_ylabel("query latency (ms, mean)")
+    ax_lat.set_title("sampled query latency")
+    ax_lat.legend(fontsize=7)
+    for ax in (ax_add, ax_lat):
+        ax.set_xlabel("simulated day")
     fig.tight_layout()
     fig.savefig(os.path.join(out, "F3_incremental.png"))
     plt.close(fig)
