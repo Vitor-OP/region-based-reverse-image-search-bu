@@ -72,8 +72,12 @@ def main():
     ap.add_argument("--csls-lam", type=float, default=0.75)
     ap.add_argument("--csls-k", type=int, default=10)
     ap.add_argument("--csls-probe", type=int, default=8192)
-    ap.add_argument("--ann-latency-days", default="1,8,15,22,29",
-                    help="comma days at which ANN query latency is sampled")
+    ap.add_argument("--ann-latency-days", default="all",
+                    help="comma days at which ANN query latency is sampled, "
+                         "or 'all' for every day")
+    ap.add_argument("--ann-latency-repeats", type=int, default=5,
+                    help="timed repeats per query at each latency probe; the "
+                         "per-query median across repeats is reported")
     ap.add_argument("--ann-topk", type=int, default=500)
     ap.add_argument("--probe", type=int, default=None)
     ap.add_argument("--seed", type=int, default=13)
@@ -125,7 +129,10 @@ def main():
                 f"lambda={args.csls_lam}")
 
     index = ann.build(args.index, dim, nbits=args.nbits, m=args.hnsw_m)
-    latency_probe_days = {int(d) for d in args.ann_latency_days.split(",") if d.strip()}
+    if args.ann_latency_days.strip().lower() == "all":
+        latency_probe_days = None  # probe every day
+    else:
+        latency_probe_days = {int(d) for d in args.ann_latency_days.split(",") if d.strip()}
 
     cost_rows, eval_rows = [], []
     added_rows = np.zeros(0, dtype=bool)
@@ -175,18 +182,30 @@ def main():
         run.log(f"day {d}: +{len(sel)} regions -> db {db_now} images, "
                 f"add {add_s:.2f}s "
                 f"mAP " + ", ".join(f"{r['protocol']}: {r['mAP']:.2f}" for r in rows))
-        if d in latency_probe_days and sel.size:
-            lat = []
+        if (latency_probe_days is None or d in latency_probe_days) and sel.size:
             sub_index = ann.build(args.index, dim, nbits=args.nbits, m=args.hnsw_m)
             sub_index.add(pipe.X_sorted[region_day <= d])
-            for qi in range(pipe.Q.shape[0]):
-                t1 = time.perf_counter()
-                sub_index.search(np.ascontiguousarray(pipe.Q[qi:qi+1]), args.ann_topk,
-                                 probe=args.probe)
-                lat.append((time.perf_counter() - t1) * 1e3)
+            q = np.ascontiguousarray(pipe.Q)
+            # warmup pass: first-touch allocations, cold caches, FAISS init
+            for qi in range(q.shape[0]):
+                sub_index.search(q[qi:qi + 1], args.ann_topk, probe=args.probe)
+            lat = []
+            for qi in range(q.shape[0]):
+                per_q = []
+                for _ in range(args.ann_latency_repeats):
+                    t1 = time.perf_counter()
+                    sub_index.search(q[qi:qi + 1], args.ann_topk,
+                                     probe=args.probe)
+                    per_q.append((time.perf_counter() - t1) * 1e3)
+                # median over repeats: robust to scheduler/contention outliers
+                lat.append(float(np.median(per_q)))
             cost_rows[-1]["ann_query_ms_mean"] = round(float(np.mean(lat)), 3)
             cost_rows[-1]["ann_query_ms_median"] = round(float(np.median(lat)), 3)
-            run.log(f"  ANN latency at day {d}: {np.mean(lat):.2f} ms/query")
+            cost_rows[-1]["ann_query_ms_p95"] = round(
+                float(np.percentile(lat, 95)), 3)
+            run.log(f"  ANN latency at day {d}: {np.mean(lat):.2f} ms/query "
+                    f"(median {np.median(lat):.2f}, p95 "
+                    f"{np.percentile(lat, 95):.2f})")
             del sub_index
 
     # from-scratch rebuild timing

@@ -14,9 +14,10 @@
   "csls_lam": 0.5,
   "csls_k": 10,
   "csls_probe": 8192,
-  "ann_latency_days": "1,8,15,22,29",
+  "ann_latency_days": "all",
+  "ann_latency_repeats": 5,
   "ann_topk": 500,
   "probe": null,
   "seed": 13,
-  "created_utc": "2026-11-27T18:14:53Z"
+  "created_utc": "2026-12-14T21:34:12Z"
 }

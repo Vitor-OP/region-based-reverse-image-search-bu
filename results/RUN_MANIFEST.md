@@ -10,7 +10,7 @@ search unless stated.
 | --- | --- | --- |
 | `tables/T1_benchmark_metrics.csv` | all `*_exact_*` / `*_lsh*` / `*_hnsw_*` runs | main table: mAP/mP@k/recall@k per protocol, db sizes, latency |
 | `tables/T2_medium_protocol_comparison.csv` | subset of T1 (Medium protocol) | baseline vs improvement vs negative variants |
-| `tables/T3_incremental_cost.csv`, `T3_incremental_eval.csv` | `inc_lsh_base_roxford5k`, `inc_lsh_csls_roxford5k` | 30 simulated days; ANN add time, ANN query latency at probe days, mAP over days |
+| `tables/T3_incremental_cost.csv`, `T3_incremental_eval.csv` | `inc_lsh_base_roxford5k`, `inc_lsh_csls_roxford5k` | 30 simulated days; ANN add time, ANN query latency every day (warmup + 5 repeats per query), mAP over days |
 | `tables/T4_rebuild_vs_incremental.csv` | same runs | total incremental add time vs from-scratch rebuild |
 | `tables/T5_mast3r_local.csv` | (script output, results/mast3r/) | MASt3R pair-inference timing + match counts on this GPU |
 | `figures/F1_mAP_baseline_vs_improvement.png` | `base_exact_*`, `csls_exact_*`, `wholeimg_exact_*`, `idf_exact_*`, `support2_exact_*` | Medium mAP per dataset |

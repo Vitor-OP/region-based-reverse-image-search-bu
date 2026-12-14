@@ -1,39 +1,64 @@
-[14:45:44] incremental sim on roxford5k_dist, index=lsh, agg=max
-[14:45:49] 464733 regions, 14993 images, 30 days
-[14:45:50] region-query sims in 0s, shape (464733, 70)
-[14:45:54] day 0: +139424 regions -> db 4498 images, add 1.98s mAP easy: 14.47, medium: 10.20, hard: 2.43
-[14:45:54] day 1: +11222 regions -> db 4860 images, add 0.16s mAP easy: 15.84, medium: 10.99, hard: 2.47
-[14:45:57]   ANN latency at day 1: 1.11 ms/query
-[14:45:57] day 2: +11222 regions -> db 5222 images, add 0.09s mAP easy: 16.62, medium: 11.70, hard: 2.70
-[14:45:57] day 3: +11222 regions -> db 5584 images, add 0.09s mAP easy: 16.04, medium: 11.59, hard: 2.79
-[14:45:58] day 4: +11222 regions -> db 5946 images, add 0.10s mAP easy: 16.27, medium: 11.88, hard: 2.78
-[14:45:58] day 5: +11222 regions -> db 6308 images, add 0.18s mAP easy: 17.46, medium: 12.77, hard: 2.97
-[14:45:58] day 6: +11222 regions -> db 6670 images, add 0.11s mAP easy: 18.46, medium: 14.32, hard: 5.03
-[14:45:59] day 7: +11222 regions -> db 7032 images, add 0.10s mAP easy: 19.52, medium: 15.03, hard: 5.21
-[14:45:59] day 8: +11222 regions -> db 7394 images, add 0.10s mAP easy: 20.43, medium: 15.71, hard: 5.30
-[14:46:04]   ANN latency at day 8: 4.81 ms/query
-[14:46:05] day 9: +11222 regions -> db 7756 images, add 0.22s mAP easy: 21.61, medium: 16.58, hard: 5.45
-[14:46:05] day 10: +11191 regions -> db 8117 images, add 0.17s mAP easy: 23.01, medium: 17.43, hard: 5.62
-[14:46:05] day 11: +11221 regions -> db 8479 images, add 0.21s mAP easy: 24.20, medium: 18.11, hard: 5.67
-[14:46:06] day 12: +11222 regions -> db 8841 images, add 0.17s mAP easy: 24.51, medium: 18.30, hard: 5.67
-[14:46:06] day 13: +11222 regions -> db 9203 images, add 0.20s mAP easy: 25.12, medium: 18.89, hard: 5.82
-[14:46:07] day 14: +11215 regions -> db 9565 images, add 0.18s mAP easy: 28.82, medium: 21.30, hard: 6.11
-[14:46:07] day 15: +11222 regions -> db 9927 images, add 0.14s mAP easy: 30.27, medium: 22.39, hard: 6.18
-[14:46:15]   ANN latency at day 15: 1.53 ms/query
-[14:46:16] day 16: +11222 regions -> db 10289 images, add 0.12s mAP easy: 31.29, medium: 23.07, hard: 6.22
-[14:46:16] day 17: +11222 regions -> db 10651 images, add 0.12s mAP easy: 32.16, medium: 23.64, hard: 6.20
-[14:46:16] day 18: +11222 regions -> db 11013 images, add 0.14s mAP easy: 32.00, medium: 23.79, hard: 6.25
-[14:46:17] day 19: +11222 regions -> db 11375 images, add 0.14s mAP easy: 32.33, medium: 24.11, hard: 6.30
-[14:46:17] day 20: +11180 regions -> db 11736 images, add 0.10s mAP easy: 32.53, medium: 24.67, hard: 6.84
-[14:46:17] day 21: +11222 regions -> db 12098 images, add 0.12s mAP easy: 33.04, medium: 25.05, hard: 6.77
-[14:46:18] day 22: +11222 regions -> db 12460 images, add 0.11s mAP easy: 34.28, medium: 25.77, hard: 6.87
-[14:46:25]   ANN latency at day 22: 1.56 ms/query
-[14:46:25] day 23: +11222 regions -> db 12822 images, add 0.13s mAP easy: 35.19, medium: 26.29, hard: 6.83
-[14:46:26] day 24: +11222 regions -> db 13184 images, add 0.12s mAP easy: 37.40, medium: 26.88, hard: 6.84
-[14:46:26] day 25: +11210 regions -> db 13546 images, add 0.13s mAP easy: 39.64, medium: 27.80, hard: 7.22
-[14:46:27] day 26: +11222 regions -> db 13908 images, add 0.13s mAP easy: 40.16, medium: 28.28, hard: 7.37
-[14:46:27] day 27: +11217 regions -> db 14270 images, add 0.13s mAP easy: 40.45, medium: 28.50, hard: 7.37
-[14:46:28] day 28: +11222 regions -> db 14632 images, add 0.13s mAP easy: 41.09, medium: 29.15, hard: 7.50
-[14:46:28] day 29: +11191 regions -> db 14993 images, add 0.11s mAP easy: 41.60, medium: 29.52, hard: 7.51
-[14:46:40]   ANN latency at day 29: 1.99 ms/query
-[14:46:44] incremental adds total 5.9s vs rebuild 4.3s
+[18:31:37] incremental sim on roxford5k_dist, index=lsh, agg=max
+[18:31:45] 464733 regions, 14993 images, 30 days
+[18:31:46] region-query sims in 1s, shape (464733, 70)
+[18:31:51] day 0: +139424 regions -> db 4498 images, add 3.65s mAP easy: 14.47, medium: 10.20, hard: 2.43
+[18:31:53]   ANN latency at day 0: 1.00 ms/query (median 0.98, p95 1.21)
+[18:31:53] day 1: +11222 regions -> db 4860 images, add 0.12s mAP easy: 15.84, medium: 10.99, hard: 2.47
+[18:32:01]   ANN latency at day 1: 0.91 ms/query (median 0.66, p95 1.81)
+[18:31:55] day 2: +11222 regions -> db 5222 images, add 0.10s mAP easy: 16.62, medium: 11.70, hard: 2.70
+[18:32:00]   ANN latency at day 2: 1.14 ms/query (median 1.10, p95 1.43)
+[18:32:01] day 3: +11222 regions -> db 5584 images, add 0.11s mAP easy: 16.04, medium: 11.59, hard: 2.79
+[18:32:03]   ANN latency at day 3: 0.79 ms/query (median 0.72, p95 1.21)
+[18:32:03] day 4: +11222 regions -> db 5946 images, add 0.10s mAP easy: 16.27, medium: 11.88, hard: 2.78
+[18:32:11]   ANN latency at day 4: 0.81 ms/query (median 0.76, p95 1.12)
+[18:32:05] day 5: +11222 regions -> db 6308 images, add 0.10s mAP easy: 17.46, medium: 12.77, hard: 2.97
+[18:32:08]   ANN latency at day 5: 0.84 ms/query (median 0.79, p95 1.20)
+[18:32:08] day 6: +11222 regions -> db 6670 images, add 0.11s mAP easy: 18.46, medium: 14.32, hard: 5.03
+[18:32:11]   ANN latency at day 6: 0.86 ms/query (median 0.82, p95 1.13)
+[18:32:11] day 7: +11222 regions -> db 7032 images, add 0.11s mAP easy: 19.52, medium: 15.03, hard: 5.21
+[18:32:14]   ANN latency at day 7: 0.97 ms/query (median 0.88, p95 1.37)
+[18:32:14] day 8: +11222 regions -> db 7394 images, add 0.10s mAP easy: 20.43, medium: 15.71, hard: 5.30
+[18:32:17]   ANN latency at day 8: 0.99 ms/query (median 0.90, p95 1.44)
+[18:32:18] day 9: +11222 regions -> db 7756 images, add 0.11s mAP easy: 21.61, medium: 16.58, hard: 5.45
+[18:32:21]   ANN latency at day 9: 1.75 ms/query (median 1.30, p95 1.90)
+[18:32:21] day 10: +11191 regions -> db 8117 images, add 0.15s mAP easy: 23.01, medium: 17.43, hard: 5.62
+[18:32:25]   ANN latency at day 10: 1.00 ms/query (median 0.94, p95 1.37)
+[18:32:32] day 11: +11221 regions -> db 8479 images, add 0.15s mAP easy: 24.20, medium: 18.11, hard: 5.67
+[18:32:30]   ANN latency at day 11: 1.56 ms/query (median 1.51, p95 2.10)
+[18:32:30] day 12: +11222 regions -> db 8841 images, add 0.13s mAP easy: 24.51, medium: 18.30, hard: 5.67
+[18:32:34]   ANN latency at day 12: 1.68 ms/query (median 1.54, p95 2.32)
+[18:32:35] day 13: +11222 regions -> db 9203 images, add 0.13s mAP easy: 25.12, medium: 18.89, hard: 5.82
+[18:32:38]   ANN latency at day 13: 1.64 ms/query (median 1.58, p95 2.34)
+[18:32:39] day 14: +11215 regions -> db 9565 images, add 0.13s mAP easy: 28.82, medium: 21.30, hard: 6.11
+[18:32:43]   ANN latency at day 14: 1.15 ms/query (median 1.07, p95 1.64)
+[18:32:43] day 15: +11222 regions -> db 9927 images, add 0.10s mAP easy: 30.27, medium: 22.39, hard: 6.18
+[18:32:47]   ANN latency at day 15: 1.92 ms/query (median 1.50, p95 1.97)
+[18:32:48] day 16: +11222 regions -> db 10289 images, add 0.11s mAP easy: 31.29, medium: 23.07, hard: 6.22
+[18:32:53]   ANN latency at day 16: 1.75 ms/query (median 1.63, p95 2.34)
+[18:32:53] day 17: +11222 regions -> db 10651 images, add 0.14s mAP easy: 32.16, medium: 23.64, hard: 6.20
+[18:32:58]   ANN latency at day 17: 1.29 ms/query (median 1.22, p95 1.75)
+[18:32:58] day 18: +11222 regions -> db 11013 images, add 0.10s mAP easy: 32.00, medium: 23.79, hard: 6.25
+[18:33:03]   ANN latency at day 18: 2.13 ms/query (median 1.34, p95 5.74)
+[18:33:03] day 19: +11222 regions -> db 11375 images, add 0.11s mAP easy: 32.33, medium: 24.11, hard: 6.30
+[18:33:08]   ANN latency at day 19: 1.55 ms/query (median 1.44, p95 2.24)
+[18:33:08] day 20: +11180 regions -> db 11736 images, add 0.11s mAP easy: 32.53, medium: 24.67, hard: 6.84
+[18:33:12]   ANN latency at day 20: 1.37 ms/query (median 1.29, p95 1.83)
+[18:33:12] day 21: +11222 regions -> db 12098 images, add 0.11s mAP easy: 33.04, medium: 25.05, hard: 6.77
+[18:33:16]   ANN latency at day 21: 1.51 ms/query (median 1.37, p95 1.94)
+[18:33:17] day 22: +11222 regions -> db 12460 images, add 0.10s mAP easy: 34.28, medium: 25.77, hard: 6.87
+[18:33:21]   ANN latency at day 22: 1.48 ms/query (median 1.37, p95 2.01)
+[18:33:22] day 23: +11222 regions -> db 12822 images, add 0.12s mAP easy: 35.19, medium: 26.29, hard: 6.83
+[18:33:27]   ANN latency at day 23: 1.87 ms/query (median 1.68, p95 2.81)
+[18:33:28] day 24: +11222 regions -> db 13184 images, add 0.11s mAP easy: 37.40, medium: 26.88, hard: 6.84
+[18:33:33]   ANN latency at day 24: 1.87 ms/query (median 1.75, p95 2.73)
+[18:33:33] day 25: +11210 regions -> db 13546 images, add 0.10s mAP easy: 39.64, medium: 27.80, hard: 7.22
+[18:33:38]   ANN latency at day 25: 1.75 ms/query (median 1.53, p95 2.51)
+[18:33:38] day 26: +11222 regions -> db 13908 images, add 0.10s mAP easy: 40.16, medium: 28.28, hard: 7.37
+[18:33:43]   ANN latency at day 26: 1.66 ms/query (median 1.53, p95 2.42)
+[18:33:44] day 27: +11217 regions -> db 14270 images, add 0.11s mAP easy: 40.45, medium: 28.50, hard: 7.37
+[18:33:50]   ANN latency at day 27: 1.93 ms/query (median 1.99, p95 2.56)
+[18:33:50] day 28: +11222 regions -> db 14632 images, add 0.12s mAP easy: 41.09, medium: 29.15, hard: 7.50
+[18:33:56]   ANN latency at day 28: 2.30 ms/query (median 2.12, p95 3.27)
+[18:33:57] day 29: +11191 regions -> db 14993 images, add 0.11s mAP easy: 41.60, medium: 29.52, hard: 7.51
+[18:34:02]   ANN latency at day 29: 1.85 ms/query (median 1.73, p95 2.42)
+[18:34:06] incremental adds total 7.0s vs rebuild 4.2s
