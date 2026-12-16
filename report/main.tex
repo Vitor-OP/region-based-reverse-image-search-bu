@@ -1,8 +1,8 @@
 \documentclass[11pt,a4paper]{article}
 
 % ------------------------------------------------------------------
-% Region-Based Reverse Image Search — Master's project report
-% ENSTA Paris — defense: 18 December 2026
+% Region-Based Reverse Image Search: Master's project report
+% ENSTA Paris, defense: 18 December 2026
 % Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
 % ------------------------------------------------------------------
 
@@ -36,21 +36,35 @@
 \newcommand{\rpard}{RParis6k+10k}
 \newcommand{\map}[1]{\textsc{mAP}$\!_{\textsc{#1}}$}
 
-\title{\textbf{Region-Based Reverse Image Search with Incremental Indexing}\\
-\large A state-of-the-art study of MASt3R-SfM and a frozen-descriptor\\ proof of concept with hubness-corrected score aggregation}
-
-\author{Vitor Odorissio Pereira\\
-\small ENSTA Paris — Master's project\\
-\small Supervisor: Prof.\ Philippe Xu}
-\date{December 2026}
-
 \begin{document}
 
-\maketitle
+% ------------------------------------------------------------------
+% Cover page
+% ------------------------------------------------------------------
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  \includegraphics[width=0.4\textwidth]{logo_ensta.png}\\[3cm]
+  {\Large\textbf{Region-Based Reverse Image Search with Incremental Indexing}\\[0.5cm]
+  \large A state-of-the-art study of MASt3R-SfM and a frozen-descriptor\\
+  proof of concept with hubness-corrected score aggregation\par}
+  \vfill
+  {\large Vitor Odorissio Pereira\par}
+  \vspace{0.5cm}
+  {ENSTA Paris, Master's project\par
+  Supervisor: Prof.\ Philippe Xu\par}
+  \vspace{1cm}
+  {\large December 2026\par}
+  \vspace*{1cm}
+\end{titlepage}
 
+% ------------------------------------------------------------------
+% Abstract
+% ------------------------------------------------------------------
 \begin{abstract}
 \input{sections/00_abstract}
 \end{abstract}
+\newpage
 
 \tableofcontents
 
