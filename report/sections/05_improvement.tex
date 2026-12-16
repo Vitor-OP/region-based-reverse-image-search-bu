@@ -22,14 +22,14 @@ where $A$ is a \textbf{frozen anchor set} of 8192 region descriptors sampled det
 s_{\text{CSLS}}(I \mid q) \;=\; \max_{r \in \mathcal{R}(I)} \; \bigl[\, \cos(\mathbf{x}_q, \mathbf{x}_r) \;-\; \lambda \, h_r \,\bigr],
 \label{eq:csls}
 \end{equation}
-with $\lambda = 0.5$ fixed by tuning (below). The hubness score $h_r$ is a continuous, query-independent measure of a region's promiscuity; subtracting $\lambda h_r$ restores the margin that true-positive regions lose to hubs, much as IDF restores it for rare terms in text search, but calibrated per region rather than per cluster-count, which (\autoref{sec:negative-results} shows) is what makes the difference.
+with $\lambda = 0.5$ fixed by tuning (below). The hubness score $h_r$ is a continuous measure of a region's promiscuity; subtracting $\lambda h_r$ restores the margin that true-positive regions lose to hubs, much as IDF restores it for rare terms in text search, but calibrated per region rather than per cluster-count, which (\autoref{sec:negative-results} shows) makes the difference.
 
 \subsection{Constraint compliance}
 
 \begin{description}[style=nextline]
   \item[C1] The correction operates on region scores; the max over regions keeps the partial-match semantics.
   \item[C2, C4] $A$ and $h_r$ are \emph{bookkeeping statistics} computed from already-extracted, purely 2D frozen features (C2), exactly like IDF counts in a text engine. No model is trained or retrained anywhere (C4); the anchor set is a sample, not a learned codebook. (A stricter no-learning reading is also satisfiable by hashing-based anchors; noted in \autoref{sec:discussion}.)
-  \item[C3] $h_r$ is defined against the \emph{frozen} anchor set, so (i) its semantics never change as the database grows, (ii) it is computed once per new region at ingest time (one $8192\times2048$ dot product per region, $\sim$7\,ms unbatched on the project GPU, $\sim$1.5\,ms/region when batched on CPU), and (iii) existing regions' values are never invalidated.
+  \item[C3] $h_r$ is defined against the \emph{frozen} anchor set, so (i) its semantics never change as the database grows, (ii) it is computed once per new region at ingest time (one $8192\times2048$ dot product per region, $\sim$7\,ms unbatched on GPU, $\sim$1.5\,ms/region when batched on CPU), and (iii) existing regions' values are never invalidated.
   \item[C5] At query time the correction is a per-hit subtraction inside the aggregation loop: index and query cost are unchanged.
 \end{description}
 

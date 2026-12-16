@@ -14,7 +14,7 @@ In the order prescribed by the project brief:
   \item \textbf{An engineered, fully incremental baseline} (\autoref{sec:method}): Selective Search proposals + frozen ResNet-50 descriptors + FAISS indexing + max-aggregation, evaluated with the revisited Oxford/Paris protocol~\citep{radenovic2018revisited} on ROxford5k/RParis6k plus a documented 10k-distractor subsample of R1M.
   \item \textbf{A proof of concept on one improvement axis} (\autoref{sec:improvement}): a hubness-corrected (CSLS-style) partial-match score aggregation, compared against the baseline and two negative-result variants under the identical protocol (\autoref{sec:results}).
   \item \textbf{Operational evidence} (\autoref{sec:incremental-results}): a 30-day incremental-addition simulation, an ANN-index ablation with a negative result for LSH, and a rebuild-vs-incremental cost comparison.
-  \item \textbf{An interactive Gradio demo} (\autoref{app:repro}): a rectangular region is dragged on any image to obtain the three rankings side by side.
+  \item \textbf{An interactive Gradio demo} (\autoref{sec:demo}): a rectangular region is dragged on any image to obtain the three rankings side by side.
 \end{enumerate}
 
 \subsection{Scope decisions}
@@ -22,6 +22,6 @@ In the order prescribed by the project brief:
 Two decisions shape the whole report and are justified in \autoref{sec:setup}:
 
 \begin{itemize}
-  \item \emph{MASt3R-SfM is studied, not adopted.} It is an excellent two-view geometric verifier but violates three of the five constraints as a retrieval architecture (\autoref{sec:mast3r-constraints}); it is instead recommended as an optional offline re-ranker on top of the project's candidate generator (\autoref{sec:mast3r-integration}).
+  \item \emph{MASt3R-SfM is studied, not adopted.} It is a strong two-view geometric verifier but violates three of the five constraints as a retrieval architecture (\autoref{sec:mast3r-constraints}); it is instead recommended as an optional offline re-ranker on top of the project's candidate generator (\autoref{sec:mast3r-integration}).
   \item \emph{The quantitative evaluation uses the revisited landmarks benchmark.} ROxford5k/RParis6k is the standard retrieval protocol with region-crop queries and partial-match ground truth, the public evaluation closest to C1 (\autoref{sec:setup}); the domain-transfer limitation is stated in \autoref{sec:limits}.
 \end{itemize}

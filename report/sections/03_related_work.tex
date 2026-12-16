@@ -8,7 +8,7 @@ This chapter is the argued analysis requested by the supervisor: for each method
 
 \subsubsection{What it is}
 
-MASt3R~\citep{leroy2024mast3r} augments the DUSt3R pointmap-regression architecture~\citep{wang2024dust3r} with a dense local-feature head trained with an explicit matching loss, plus a fast reciprocal matching scheme that mitigates the quadratic cost of dense matching. MASt3R-\emph{SfM} is the structure-from-motion pipeline built on those pairwise matches. Its published results are excellent: in map-free localization it reports $+30$ points of absolute VCRE AUC over the previous best ($>93\%$ AUC), i.e.\ state-of-the-art robustness under extreme viewpoint and illumination change. The published per-pair cost is $\sim$198\,ms on a high-end GPU, which Speedy-MASt3R~\citep{speedy2025mast3r} optimizes to $\sim$91\,ms.
+MASt3R~\citep{leroy2024mast3r} augments the DUSt3R pointmap-regression architecture~\citep{wang2024dust3r} with a dense local-feature head trained with an explicit matching loss, plus a fast reciprocal matching scheme that mitigates the quadratic cost of dense matching. MASt3R-\emph{SfM} is the structure-from-motion pipeline built on those pairwise matches. Its published per-pair cost is $\sim$198\,ms on a high-end GPU, which Speedy-MASt3R~\citep{speedy2025mast3r} optimizes to $\sim$91\,ms. In map-free localization it reports $+30$ points of absolute VCRE AUC over the previous best ($>93\%$ AUC), i.e.\ state-of-the-art robustness under extreme viewpoint and illumination change.
 
 \subsubsection{Constraint-by-constraint analysis}
 \label{sec:mast3r-constraints}
@@ -25,7 +25,7 @@ C1 & A pair matcher by design; no native notion of ``this region of the query is
 C2 & Predicts 3D pointmaps and is trained on multi-view 3D data; its advantage is cross-view 3D consistency. With single 2D photos and no multi-view redundancy, the 3D predictions cannot be validated per-pair. & weak \\
 C3 & No incremental index exists: retrieval-time use costs $O(N)$ pair forwards per query, and the SfM pipeline is a batch reconstruction, incompatible with streaming ingest. & weak \\
 C4 & Inference-only use is possible; published backbones are frozen. & fit \\
-C5 & $\geq 198$\,ms/pair on a top-tier GPU ($\sim$0.6--0.7\,s on the project hardware, \autoref{sec:mast3r-local}) $\times$ thousands of candidates per query. & weak \\
+C5 & $\geq 198$\,ms/pair on a top-tier GPU ($\sim$0.6--0.7\,s locally, \autoref{sec:mast3r-local}) $\times$ thousands of candidates per query. & weak \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -35,7 +35,7 @@ C5 & $\geq 198$\,ms/pair on a top-tier GPU ($\sim$0.6--0.7\,s on the project har
 \subsubsection{Small local run}
 \label{sec:mast3r-local}
 
-Per the project brief (``use published numbers plus a small local run on a subset if feasible''), MASt3R ViT-Large (512\,px, fp32, without the CUDA-compiled RoPE2D kernel) was run on the project GPU (RTX 5060 Laptop, 8\,GB) over 10 revisited queries: 10 true-positive pairs and 10 random-distractor pairs. \autoref{tab:mast3r-local} summarizes the run; full per-pair data in \texttt{results/tables/T5\_mast3r\_local.csv}.
+Per the project brief (``use published numbers plus a small local run on a subset if feasible''), MASt3R ViT-Large (512\,px, fp32, without the CUDA-compiled RoPE2D kernel) was run on the project hardware (\autoref{sec:setup}) over 10 revisited queries: 10 true-positive pairs and 10 random-distractor pairs. \autoref{tab:mast3r-local} summarizes the run; full per-pair data in \texttt{results/tables/T5\_mast3r\_local.csv}.
 
 \begin{table}[t]
 \centering
@@ -52,7 +52,7 @@ High-confidence matches, mean & 64.1 (max 120) & \textbf{0} (all 10 pairs) \\
 \end{tabular}
 \end{table}
 
-The measured cost is $\sim$3$\times$ the published high-end-GPU figure, consistent with the hardware gap plus the missing CUDA kernel. The separation is perfect on this sample: every true-positive pair produces high-confidence matches (up to 120) and \emph{every} distractor pair produces exactly zero, confirming the verifier role. One hard positive pair (\texttt{christ\_church\_000262}) yields only 9 matches (3 high-confidence), a reminder that verification still fails under some viewpoint changes. For scale: scanning the full 15k-image database for one query would take $\sim$2.5--2.9 hours on this GPU, while the retrieval index built in this project answers in milliseconds (\autoref{sec:results-ann}).
+The measured cost is $\sim$3$\times$ the published high-end-GPU figure, consistent with the hardware gap plus the missing CUDA kernel. The separation is perfect on this sample: every true-positive pair produces high-confidence matches (up to 120) and \emph{every} distractor pair produces exactly zero, confirming the verifier role. One hard positive pair (\texttt{christ\_church\_000262}) yields only 9 matches (3 high-confidence), a reminder that verification still fails under some viewpoint changes. For scale: scanning the full 15k-image database for one query would take $\sim$2.5--2.9 hours, while the retrieval index built in this project answers in milliseconds (\autoref{sec:results-ann}).
 
 \subsection{Other method families}
 
@@ -66,7 +66,7 @@ GeM~\citep{gordo2017gem} and its descendants, up to R101-DELG~\citep{cao2020delg
 R-MAC~\citep{tolias2016rmac} and CroW~\citep{kalantidis2016crow} aggregate convolutional feature maps into several region descriptors per image, making them the no-proposals cousin of the baseline with the same constraint profile (C1--C5 satisfied). Selective Search + frozen CNN crops was chosen for its cleaner implementation surface and explicit, inspectable region boxes (which the interactive demo relies on); a pooling-based comparison is legitimate future work.
 
 \paragraph{ANN indexes.}
-Random-hyperplane LSH~\citep{indyk1998lsh} (the brief's recommended baseline), graph-based HNSW~\citep{malkov2018hnsw}, and exact Flat search are all incremental and retraining-free; they form the indexability layer of the architecture. Their measured quality/latency trade-off at this project's scale is the subject of \autoref{sec:results-ann}.
+Random-hyperplane LSH~\citep{indyk1998lsh}, graph-based HNSW~\citep{malkov2018hnsw}, and exact Flat search are all incremental and retraining-free; they form the indexability layer of the architecture. Their measured quality/latency trade-off at this project's scale is the subject of \autoref{sec:results-ann}.
 
 \subsection{The baseline that emerges}
 \label{sec:sota-baseline}
