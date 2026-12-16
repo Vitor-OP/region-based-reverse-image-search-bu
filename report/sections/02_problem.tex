@@ -3,14 +3,14 @@
 
 \subsection{Task definition}
 
-Formally, the system maintains a database $\mathcal{D} = \{I_1, \dots, I_N\}$ of 2D images. Each database image is decomposed into a set of \emph{regions} $\mathcal{R}(I)$ (rectangular crops in this work). Each region $r$ carries a fixed-size descriptor $\mathbf{x}_r \in \mathbb{R}^d$ produced by a \emph{frozen} feature extractor $\phi$. Given a query $q$ (either an image or, more demanding, an arbitrary crop of an image), the system must return a ranking of database images by the likelihood that they contain the query's content, using region-level similarity: an image matches if \emph{some} region of it matches, not necessarily the image as a whole.
+The system maintains a database $\mathcal{D} = \{I_1, \dots, I_N\}$ of 2D images. Each image is decomposed into \emph{regions} $\mathcal{R}(I)$ (rectangular crops), and each region $r$ carries a fixed-size descriptor $\mathbf{x}_r \in \mathbb{R}^d$ produced by a \emph{frozen} feature extractor $\phi$. Given a query $q$ (an image or, more demanding, an arbitrary crop), the system ranks database images by the likelihood that they contain the query's content, using region-level similarity: an image matches if \emph{some} region of it matches, not necessarily the image as a whole.
 
-The evaluation asks a strictly partial-matching question: for the revisited benchmark, each query is an official region crop (a building facade detail), and ground truth is the set of database images containing the same landmark. A system that only compares whole images is structurally penalized; this is quantified with a whole-image ablation in \autoref{sec:results-main}.
+The evaluation is strictly partial-matching: each revisited query is an official region crop (a building facade detail), and ground truth is the set of database images containing the same landmark. A whole-image-only system is therefore structurally penalized; the whole-image ablation in \autoref{sec:results-main} quantifies by how much.
 
 \subsection{Hard constraints}
 \label{sec:constraints}
 
-Every architectural decision in this project is checked against five hard constraints, fixed by the project brief:
+Every architectural decision is checked against five hard constraints, fixed by the project brief:
 
 \begin{description}[style=nextline]
   \item[C1: Partial / region-level matching.] Similarity must be detectable on sub-regions, not only whole images. This rules out purely global descriptors as the sole representation.
@@ -20,9 +20,9 @@ Every architectural decision in this project is checked against five hard constr
   \item[C5: Computational efficiency.] Low query latency and low ingest cost at scale, on a single workstation.
 \end{description}
 
-These constraints follow directly from the need that motivated the project: a large, growing, non-indexed image collection that must stay searchable by region. They also, as \autoref{sec:sota} shows, eliminate several otherwise attractive methods.
+These constraints follow directly from the motivating need: a large, growing, non-indexed image collection that must stay searchable by region. As \autoref{sec:sota} shows, they also eliminate several otherwise attractive methods.
 
 \subsection{Matching versus retrieval}
 \label{sec:matching-vs-retrieval}
 
-A distinction that structures the entire study: a \emph{matching} method (sparse or dense, 2D or 3D-grounded) computes a similarity signal for one \emph{pair} of images at the cost of a forward pass over that pair. A \emph{retrieval} system must (i) assign an indexable, fixed-size representation to every unit of retrieval, (ii) answer queries in time sub-linear in the number of units, and (iii) ingest new data at cost proportional to the new data alone. Excellent pair-matching does not compose into retrieval: naively matching a query against $N$ database images costs $N$ forward passes \emph{per query}. This asymmetry, not any weakness of the matching methods themselves, is the reason the proposed architecture is a retrieval index with an optional matching-based verifier at the end (\autoref{sec:mast3r-integration}).
+A \emph{matching} method computes a similarity signal for one \emph{pair} of images at the cost of a forward pass over that pair. A \emph{retrieval} system must (i) assign an indexable, fixed-size representation to every unit of retrieval, (ii) answer queries in time sub-linear in the number of units, and (iii) ingest new data at cost proportional to the new data alone. Matching does not compose into retrieval: matching a query against $N$ database images costs $N$ forward passes \emph{per query}. This asymmetry, not any weakness of the matching methods themselves, is why the proposed architecture is a retrieval index with an optional matching-based verifier at the end (\autoref{sec:mast3r-integration}).

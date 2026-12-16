@@ -1,27 +1,27 @@
 \section{Introduction}
 \label{sec:intro}
 
-Reverse image search answers the question \emph{``which images in a database depict the same thing as this query image?''}. This project started from a concrete version of that question, raised by a person working in the luxury-fashion industry who deals with large collections of non-indexed images: rather than querying with a whole image, they wanted to select a specific part of an object and retrieve the images in the collection that contain something similar. The signal of interest is almost never a whole-image match: it occupies a \emph{sub-region} of the image, such as a detail, a pattern, or an object part.
+This project started from a need in the luxury-fashion industry, which deals with large collections of non-indexed images: a reverse image search that queries only a selected part of an object instead of querying a whole image.
 
-Access to that person's actual database was never obtained, so this project does not work on it; the work approximates the need on public data, which required turning the need into a task fixed by the project brief: \textbf{region-based reverse image search}. Given a query image or an image crop, retrieve database images that contain the same object or object \emph{part}, from a large, purely 2D database that receives new images every day, without ever retraining the underlying models. The supervisor additionally asked for a state-of-the-art study focusing on MASt3R-SfM~\citep{leroy2024mast3r} and alternatives, followed, if the study warranted it, by a proof of concept implementing an original improvement.
+The image collection behind this need was never made accessible, so the system was built and evaluated on public data. The task, fixed by the project brief, is \textbf{region-based reverse image search}: given a query image or an image crop, retrieve database images that contain the same object or object \emph{part}, from a large, purely 2D database that receives new images every day, without retraining the underlying models. The supervisor also asked for a state-of-the-art study focusing on MASt3R-SfM~\citep{leroy2024mast3r} and alternatives, followed, if the study warranted it, by a proof of concept implementing an original improvement.
 
 \subsection{Contributions}
 
-This report makes the following contributions, in the order prescribed by the project brief:
+In the order prescribed by the project brief:
 
 \begin{enumerate}
-  \item \textbf{A constraint-driven state-of-the-art study} (\autoref{sec:sota}). The difference between \emph{pair matching} and \emph{retrieval} is formalized, and MASt3R-SfM and the other candidate method families are analyzed against the five hard constraints of \autoref{sec:problem}. The study is backed by published numbers and a small local MASt3R run (\autoref{sec:mast3r-local}).
+  \item \textbf{A constraint-driven state-of-the-art study} (\autoref{sec:sota}): the difference between \emph{pair matching} and \emph{retrieval} is formalized, and MASt3R-SfM and the other candidate method families are analyzed against the five hard constraints of \autoref{sec:problem}, backed by published numbers and a small local MASt3R run (\autoref{sec:mast3r-local}).
   \item \textbf{An engineered, fully incremental baseline} (\autoref{sec:method}): Selective Search proposals + frozen ResNet-50 descriptors + FAISS indexing + max-aggregation, evaluated with the revisited Oxford/Paris protocol~\citep{radenovic2018revisited} on ROxford5k/RParis6k plus a documented 10k-distractor subsample of R1M.
-  \item \textbf{A proof of concept on exactly one improvement axis} (\autoref{sec:improvement}): a hubness-corrected (CSLS-style) partial-match score aggregation, compared against the baseline and two negative-result variants under the identical protocol (\autoref{sec:results}).
-  \item \textbf{Operational evidence}: a 30-day incremental-addition simulation, an ANN-index ablation with honest negative results for LSH, and a rebuild-vs-incremental cost comparison (\autoref{sec:incremental-results}).
-  \item \textbf{A reproducibility package}: the companion repository contains pinned dependencies, seeded experiments, and one script per table and figure in this report (\autoref{app:repro}); it also ships an interactive Gradio demo in which a user drags a rectangular region on any image and obtains the three rankings side by side.
+  \item \textbf{A proof of concept on one improvement axis} (\autoref{sec:improvement}): a hubness-corrected (CSLS-style) partial-match score aggregation, compared against the baseline and two negative-result variants under the identical protocol (\autoref{sec:results}).
+  \item \textbf{Operational evidence} (\autoref{sec:incremental-results}): a 30-day incremental-addition simulation, an ANN-index ablation with a negative result for LSH, and a rebuild-vs-incremental cost comparison.
+  \item \textbf{An interactive Gradio demo} (\autoref{app:repro}): a rectangular region is dragged on any image to obtain the three rankings side by side.
 \end{enumerate}
 
 \subsection{Scope decisions}
 
-Two decisions shape the whole report and are justified in detail in \autoref{sec:setup}:
+Two decisions shape the whole report and are justified in \autoref{sec:setup}:
 
 \begin{itemize}
-  \item \emph{MASt3R-SfM is studied, not adopted.} It is an excellent two-view geometric verifier but violates three of the five constraints as a retrieval architecture (\autoref{sec:mast3r-constraints}). It is instead recommended as an optional offline re-ranker on top of the project's candidate generator (\autoref{sec:mast3r-integration}).
-  \item \emph{The quantitative evaluation uses the revisited landmarks benchmark, not a fashion dataset.} DeepFashion2~\citep{ge2019deepfashion2}, the public dataset closest to the setting that inspired the project, is distributed behind a form-and-password gate and could not be obtained programmatically; Fashionpedia~\citep{jia2020fashionpedia} has no cross-image identity ground truth and cannot define a retrieval protocol. The mechanism evaluated is domain-generic, and the domain-transfer limitation is stated explicitly as required by the brief (\autoref{sec:limits}).
+  \item \emph{MASt3R-SfM is studied, not adopted.} It is an excellent two-view geometric verifier but violates three of the five constraints as a retrieval architecture (\autoref{sec:mast3r-constraints}); it is instead recommended as an optional offline re-ranker on top of the project's candidate generator (\autoref{sec:mast3r-integration}).
+  \item \emph{The quantitative evaluation uses the revisited landmarks benchmark.} ROxford5k/RParis6k is the standard retrieval protocol with region-crop queries and partial-match ground truth, the public evaluation closest to C1 (\autoref{sec:setup}); the domain-transfer limitation is stated in \autoref{sec:limits}.
 \end{itemize}
